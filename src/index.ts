@@ -12,6 +12,7 @@ export type {
   DetailSavedEvent,
   GatewayPaymentBillingInfoEvent,
   GatewayPaymentPreauthEvent,
+  ListViewActiveFolderEvent,
   ListViewCurrentRecordEvent,
   ListViewDetailModeEvent,
   ListViewTotalRecordsEvent,

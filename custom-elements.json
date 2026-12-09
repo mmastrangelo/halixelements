@@ -169,6 +169,13 @@
                 "text": "CustomEvent<ListViewTotalRecordsEvent>"
               },
               "description": "Emitted when the total record count changes"
+            },
+            {
+              "name": "activeFolder",
+              "type": {
+                "text": "CustomEvent<ListViewActiveFolderEvent>"
+              },
+              "description": "Emitted with the folder the list is showing, when the list loads and when a different folder is selected"
             }
           ]
         },
