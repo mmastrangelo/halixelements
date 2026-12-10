@@ -27,6 +27,7 @@ import type {
   DetailSavedEvent,
   GatewayPaymentBillingInfoEvent,
   GatewayPaymentPreauthEvent,
+  ListViewActiveFolderEvent,
   ListViewCurrentRecordEvent,
   ListViewDetailModeEvent,
   ListViewTotalRecordsEvent,
@@ -77,6 +78,11 @@ export type HalixListViewElement = HTMLElement & {
   addEventListener(
     type: 'totalRecords',
     listener: (e: CustomEvent<ListViewTotalRecordsEvent>) => void,
+    options?: boolean | AddEventListenerOptions
+  ): void;
+  addEventListener(
+    type: 'activeFolder',
+    listener: (e: CustomEvent<ListViewActiveFolderEvent>) => void,
     options?: boolean | AddEventListenerOptions
   ): void;
   addEventListener(

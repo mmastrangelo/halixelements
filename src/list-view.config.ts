@@ -483,6 +483,11 @@ export interface ListViewFilter {
    */
   filter?: string;
   columnSetId?: string;
+  /**
+   * Filters nested under this one. They are shown as subfolders, and selecting one applies its filter together
+   * with the filters of its ancestors.
+   */
+  children?: ListViewFilter[];
 }
 
 export interface ListViewConfig<TDataElementId extends string = string> {
@@ -512,6 +517,16 @@ export interface ListViewConfig<TDataElementId extends string = string> {
    * visible if they are outside the current result set.
    */
   preselectedKeys?: string[];
+
+  /**
+   * Folder the list opens on when it first loads, in place of its default (the user's last selection, or the
+   * first filter).
+   *
+   * Give the `id` of one of the `filters`, at any depth, or a `folderId` reported by the `activeFolder` event. An
+   * id that matches no folder is ignored. This is read once, when the list loads; to keep the folder across a
+   * re-created list, store the `folderId` from `activeFolder` and pass it back here.
+   */
+  initialFolderId?: string;
 
   /**
    * Root data element to query.

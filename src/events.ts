@@ -10,6 +10,16 @@ export interface ListViewDetailModeEvent {
   active: boolean;
 }
 
+/**
+ * Detail of `activeFolder` from `halix-list-view`: the folder the list is showing. It is emitted when the list
+ * loads and whenever a different folder is selected.
+ */
+export interface ListViewActiveFolderEvent {
+  /** Pass this back as `ListViewConfig.initialFolderId` to reopen the list on the same folder. */
+  folderId: string;
+  name: string;
+}
+
 export interface DetailSavedEvent {
   data: Record<string, unknown>;
 }
